@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SyncBoard · Lienzo colaborativo</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2374c0fc'/><rect x='24' y='24' width='52' height='40' rx='6' fill='%23fff'/></svg>" />
+  <!-- RxJS servido desde el mismo origen (bundle UMD): expone el global `rxjs` -->
+  <script src="/vendor/rxjs.umd.min.js"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Pantalla de ingreso -->
+  <div id="overlay">
+    <form id="form-join" class="tarjeta">
+      <h1>SyncBoard</h1>
+      <p class="sub">Lienzo colaborativo en tiempo real · lluvia de ideas</p>
+      <label>Código de sala
+        <input id="inp-sala" maxlength="24" placeholder="ej. grupo05" autocomplete="off" required />
+      </label>
+      <label>Tu nombre
+        <input id="inp-nombre" maxlength="24" placeholder="ej. Marisa" autocomplete="off" required />
+      </label>
+      <button type="submit">Entrar a la sala</button>
+      <p class="ayuda">Varias personas con el mismo código comparten el mismo lienzo.</p>
+    </form>
+  </div>
+
+  <!-- Barra superior -->
+  <header id="barra">
+    <div class="marca">SyncBoard</div>
+    <div class="info-sala">Sala <strong id="sala-actual">—</strong> · <span id="tu-nombre"></span></div>
+    <div class="estado"><span id="estado-dot" class="dot"></span><span id="estado-texto">—</span></div>
+    <button id="btn-salir" class="btn-sec">Salir</button>
+  </header>
+
+  <!-- Panel lateral -->
+  <aside id="panel">
+    <section>
+      <h2>Herramientas</h2>
+      <p class="hint">Doble clic en el lienzo para crear una nota. Doble clic en una nota para editarla. Arrástrala para moverla. Supr para eliminar.</p>
+      <div id="paleta" class="paleta" aria-label="Color de nota"></div>
+      <button id="btn-eliminar" class="btn-sec" disabled>Eliminar seleccionada</button>
+    </section>
+    <section>
+      <h2>Conectados (<span id="conteo-conectados">0</span>)</h2>
+      <ul id="lista-conectados" class="conectados"></ul>
+    </section>
+    <section>
+      <h2>Historial</h2>
+      <ul id="lista-historial" class="historial"></ul>
+    </section>
+    <section>
+      <h2>Métricas</h2>
+      <p class="metrica">Operaciones confirmadas: <strong id="metrica-ops">0</strong></p>
+    </section>
+  </aside>
+
+  <!-- Lienzo SVG (espacio lógico 1600x1000, escala al contenedor) -->
+  <main id="escenario">
+    <svg id="lienzo" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet">
+      <rect id="fondo" x="0" y="0" width="1600" height="1000" />
+      <g id="capa-notas"></g>
+      <g id="capa-cursores"></g>
+    </svg>
+  </main>
+
+  <div id="toasts"></div>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Dependencias (no se publican, se instalan con npm install)
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Variables de entorno / secretos
+.env
+.env.*
+
+# Artefactos del sistema
+.DS_Store
+Thumbs.db
+
+# Credenciales del túnel (nunca subir)
+*.pem
+cert.pem
+.cloudflared/

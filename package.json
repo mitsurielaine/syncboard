@@ -1,0 +1,14 @@
+{
+  "name": "syncboard",
+  "version": "1.0.0",
+  "description": "Lienzo colaborativo en tiempo real (tablero de notas / lluvia de ideas). Node.js + WebSocket + RxJS con arquitectura Functional Core / Imperative Shell.",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "rxjs": "^7.8.1",
+    "ws": "^8.18.0"
+  }
+}

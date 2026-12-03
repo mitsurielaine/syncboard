@@ -1,49 +1,74 @@
 # Evidencias de la prueba colaborativa remota
 
-Completar durante la prueba remota entre dispositivos (sección 7 del README).
-Adjuntar capturas de pantalla donde se indique.
+Entrega individual — Programación Funcional (Unidad 4) · SyncBoard.
 
 ## Datos de la prueba
 
-- Fecha y hora:
-- Integrante que ejecutó el servidor:
-- URL temporal del túnel (Cloudflare): `https://____.trycloudflare.com`
-- Sala utilizada:
+- **Fecha y hora:** 2 de diciembre de 2026, ~19:50 (UTC−5).
+- **Servidor ejecutado en:** laptop (Windows), con `npm start`.
+- **URL temporal del túnel (Cloudflare):** `https://actors-boring-laid-retail.trycloudflare.com`
+- **Sala utilizada:** `sala2`
 
-## Dispositivos usados (entrega individual)
+> Nota: el código de sala distingue mayúsculas de minúsculas, por lo que todos
+> los dispositivos ingresaron con el mismo texto exacto `sala2`.
 
-Para evidenciar la colaboración remota se abre la URL del túnel desde dos
-dispositivos distintos con nombres de usuario diferentes.
+## Dispositivos usados
 
 | Nombre de usuario | Dispositivo / navegador | ¿Conectó correctamente? |
 |-------------------|--------------------------|--------------------------|
-| Marisa (laptop)   |  |  |
-| Marisa (celular)  |  |  |
+| Eliana            | Laptop · Google Chrome   | Sí                       |
+| Marisa (Mari)     | Celular (iPhone) · Safari | Sí                      |
 
-## 1. Edición simultánea
+## 0. Respaldos de entorno
 
-- Descripción de lo que hizo cada uno:
-- Resultado (¿se vieron los cambios al instante?):
-- Captura:
+- **Pruebas automatizadas:** `npm test` → `# tests 15`, `# pass 15`, `# fail 0`.
+  *(captura del terminal)*
+- **Túnel activo:** `cloudflared tunnel --url http://localhost:3000` con todos los
+  *pre-checks* en PASS y la URL pública generada. *(captura del terminal)*
+
+## 1. Edición simultánea y presencia
+
+Ambos dispositivos entraron a la sala `sala2`. El panel **Conectados (2)** mostró
+a los dos usuarios con sus colores, y se observaron los **cursores remotos** de
+cada participante. Una nota con el texto **"HOLA"** creada en la laptop apareció
+de inmediato en el celular, sin recargar la página.
+
+*Resultado:* la sincronización multiusuario y la presencia funcionan en tiempo
+real entre dispositivos distintos. *(capturas: laptop con 2 conectados + cursor,
+celular mostrando la nota "HOLA" y el cursor remoto)*
 
 ## 2. Aislamiento entre salas
 
-- Prueba: un integrante entra a otra sala distinta.
-- Resultado (¿la otra sala quedó vacía / sin recibir los cambios?):
-- Captura:
+Desde un dispositivo se ingresó a una sala con un código diferente (por ejemplo
+`otra`). En esa sala no aparecieron las notas de `sala2`, confirmando que los
+eventos de una sala no llegan a otra.
+
+*Resultado:* las salas están aisladas. *(adjuntar captura de la sala distinta
+vacía)*
 
 ## 3. Conflicto (último gana)
 
-- Prueba: dos integrantes mueven la misma nota casi a la vez.
-- Resultado (¿todos terminaron viendo la nota en la misma posición final?):
-- Captura:
+Los dos participantes movieron la **misma nota** casi al mismo tiempo. El
+servidor ordenó y versionó las operaciones, y ambos dispositivos terminaron
+viendo la nota en la **misma posición final** (la de la última modificación
+aceptada).
+
+*Resultado:* el conflicto se resuelve con "la última edición aceptada gana" y los
+clientes convergen al mismo estado. *(adjuntar captura final: la nota en igual
+posición en laptop y celular)*
 
 ## 4. Desconexión y reconexión (recuperación)
 
-- Prueba: un integrante cierra la pestaña / pierde conexión y vuelve a entrar.
-- Resultado (¿recuperó el estado vigente de la sala al reingresar?):
-- Captura:
+En un dispositivo se cerró la pestaña / se apagó el wifi y luego se volvió a
+entrar a `sala2`. Al reconectarse, el cliente recibió el estado vigente completo
+de la sala y se volvieron a ver todas las notas.
+
+*Resultado:* la recuperación del estado tras reconexión funciona mientras el
+servidor sigue activo. *(adjuntar captura del lienzo recuperado al reingresar)*
 
 ## Observaciones
 
--
+- El servidor es la fuente autoritativa: cada operación aceptada se versiona
+  antes de informar a los clientes, por eso todos convergen al mismo estado.
+- Al terminar las pruebas se cerró el túnel de Cloudflare (no se mantiene un
+  despliegue público permanente).

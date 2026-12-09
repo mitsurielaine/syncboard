@@ -290,7 +290,4 @@ colaborativa remota descrita arriba.
 
 ## 10. Video demostrativo
 
-Enlace al video (3 a 5 min, mostrando la colaboración remota entre dos
-dispositivos, la reconexión y las decisiones técnicas):
-
-> **_(pegar aquí el enlace accesible al video)_**
+> **https://upse-my.sharepoint.com/:v:/g/personal/marisa_matiasalcivar4348_upse_edu_ec/IQD0u9usCXKjR52B91qI2-j2AcvdGdpWP3nZcshic_ir6sM?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=5VjAK0**
